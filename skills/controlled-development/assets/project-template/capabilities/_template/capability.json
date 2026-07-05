@@ -1,0 +1,29 @@
+{
+  "schemaVersion": 1,
+  "id": "capability-id",
+  "name": "Capability Name",
+  "status": "draft",
+  "definition": "capabilities/capability-id/definition.md",
+  "ownership": [
+    "src/capabilities/capability-id/**"
+  ],
+  "dependencies": [],
+  "requirements": [
+    {
+      "id": "R1",
+      "kind": "behavioral",
+      "statement": "Replace with one observable capability behavior."
+    }
+  ],
+  "verification": [
+    {
+      "id": "capability-tests",
+      "command": "npm",
+      "args": [
+        "test"
+      ],
+      "timeoutMs": 120000
+    }
+  ],
+  "history": []
+}

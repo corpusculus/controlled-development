@@ -1,0 +1,7 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+test-output/
+skills/controlled-development/assets/project-template/.design-control/tool/dist/
+skills/controlled-development/assets/project-template/.design-control/tool/node_modules/

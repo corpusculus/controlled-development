@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "enabled": true,
+  "sourceRoots": [
+    "src"
+  ],
+  "capabilityRoot": "src/capabilities",
+  "checkStaticImports": true,
+  "limitations": [
+    "Dynamic imports and framework-generated modules may require declared exceptions.",
+    "Declared dependencies remain authoritative when static analysis cannot resolve an import."
+  ]
+}

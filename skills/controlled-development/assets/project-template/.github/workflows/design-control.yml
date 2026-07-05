@@ -1,0 +1,30 @@
+name: Design control
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: .design-control/tool/package.json
+      - name: Install control tool
+        run: npm install --ignore-scripts --prefix .design-control/tool
+      - name: Validate controls
+        run: npm --prefix .design-control/tool run designctl -- validate --root "$GITHUB_WORKSPACE"
+      - name: Verify authorized change
+        if: hashFiles('.design-control/change-authorization.json') != ''
+        run: npm --prefix .design-control/tool run designctl -- verify --root "$GITHUB_WORKSPACE"

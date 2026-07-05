@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://controlled-development.local/schemas/change-authorization.schema.json",
+  "title": "Controlled Development Change Authorization",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "kind", "reason", "baseline", "openedAt"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "kind": { "enum": ["capability", "shared-foundation"] },
+    "capabilityId": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "reason": { "type": "string", "minLength": 1 },
+    "baseline": { "type": "string", "minLength": 1 },
+    "openedAt": { "type": "string", "format": "date-time" },
+    "contractImpact": { "enum": ["none", "compatible", "breaking", "unknown"] },
+    "allowedControlChanges": {
+      "type": "array",
+      "uniqueItems": true,
+      "items": { "type": "string", "minLength": 1 },
+      "default": []
+    }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "kind": { "const": "capability" } } },
+      "then": {
+        "properties": {
+          "capabilityId": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" }
+        },
+        "required": ["capabilityId"]
+      }
+    }
+  ]
+}

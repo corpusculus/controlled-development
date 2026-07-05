@@ -1,0 +1,11 @@
+{
+  "schemaVersion": 1,
+  "id": "new-system",
+  "name": "New System",
+  "status": "draft",
+  "definition": "system/definition.md",
+  "assumptions": [],
+  "openQuestions": [
+    "Replace this question during the guided system interview."
+  ]
+}

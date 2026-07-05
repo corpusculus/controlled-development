@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://controlled-development.local/schemas/system.schema.json",
+  "title": "Controlled Development System",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "id", "name", "status", "definition"],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "id": { "type": "string", "pattern": "^[a-z][a-z0-9-]*$" },
+    "name": { "type": "string", "minLength": 1 },
+    "status": { "enum": ["draft", "approved"] },
+    "definition": { "type": "string", "minLength": 1 },
+    "assumptions": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "openQuestions": { "type": "array", "items": { "type": "string" }, "default": [] },
+    "approval": { "$ref": "#/$defs/approval" }
+  },
+  "$defs": {
+    "approval": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["digest", "approvedAt", "baseline"],
+      "properties": {
+        "digest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+        "approvedAt": { "type": "string", "format": "date-time" },
+        "baseline": { "type": "string", "minLength": 1 }
+      }
+    }
+  }
+}

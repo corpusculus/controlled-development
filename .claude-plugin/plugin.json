@@ -1,0 +1,21 @@
+{
+  "name": "controlled-development",
+  "version": "0.1.0",
+  "description": "Design and deliver software one verified, protected capability at a time.",
+  "author": {
+    "name": "Vedran Vukosav"
+  },
+  "homepage": "https://github.com/corpusculus/controlled-development",
+  "repository": "https://github.com/corpusculus/controlled-development",
+  "license": "MIT",
+  "keywords": [
+    "architecture",
+    "capabilities",
+    "verification",
+    "solo-founder",
+    "workflow"
+  ],
+  "skills": [
+    "./skills/controlled-development"
+  ]
+}

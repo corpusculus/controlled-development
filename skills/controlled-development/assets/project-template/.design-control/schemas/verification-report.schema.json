@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://controlled-development.local/schemas/verification-report.schema.json",
+  "title": "Controlled Development Verification Report",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "generatedAt",
+    "authorization",
+    "implementationDigest",
+    "changedPaths",
+    "controlPlaneChanges",
+    "dependencyViolations",
+    "impactedCapabilities",
+    "traceability",
+    "checks",
+    "passed",
+    "disclaimer"
+  ],
+  "properties": {
+    "schemaVersion": { "const": 1 },
+    "generatedAt": { "type": "string", "format": "date-time" },
+    "authorization": { "type": "string" },
+    "implementationDigest": { "type": "string", "pattern": "^[a-f0-9]{64}$" },
+    "changedPaths": { "type": "array", "items": { "type": "string" } },
+    "controlPlaneChanges": { "type": "array", "items": { "type": "string" } },
+    "dependencyViolations": { "type": "array", "items": { "type": "string" } },
+    "impactedCapabilities": { "type": "array", "items": { "type": "string" } },
+    "traceability": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capabilityId", "complete", "missingRequirements", "unknownChecks"],
+        "properties": {
+          "capabilityId": { "type": "string" },
+          "complete": { "type": "boolean" },
+          "missingRequirements": { "type": "array", "items": { "type": "string" } },
+          "unknownChecks": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["capabilityId", "checkId", "passed", "exitCode", "timedOut", "durationMs", "output"],
+        "properties": {
+          "capabilityId": { "type": "string" },
+          "checkId": { "type": "string" },
+          "passed": { "type": "boolean" },
+          "exitCode": { "type": ["integer", "null"] },
+          "timedOut": { "type": "boolean" },
+          "durationMs": { "type": "integer", "minimum": 0 },
+          "output": { "type": "string" }
+        }
+      }
+    },
+    "passed": { "type": "boolean" },
+    "disclaimer": { "type": "string", "minLength": 1 }
+  }
+}

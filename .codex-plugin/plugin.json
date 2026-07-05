@@ -1,0 +1,35 @@
+{
+  "name": "controlled-development",
+  "version": "0.1.0",
+  "description": "Design and deliver software one verified, protected capability at a time.",
+  "author": {
+    "name": "Vedran Vukosav"
+  },
+  "license": "MIT",
+  "homepage": "https://github.com/corpusculus/controlled-development",
+  "repository": "https://github.com/corpusculus/controlled-development",
+  "keywords": [
+    "architecture",
+    "capabilities",
+    "verification",
+    "solo-founder",
+    "workflow"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Controlled Development",
+    "shortDescription": "Build one verified capability at a time",
+    "longDescription": "A guided system-design and implementation workflow with capability boundaries, traceability, verification, and controlled reopening.",
+    "developerName": "Vedran Vukosav",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Interactive",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Interview me and define a new system.",
+      "Plan and build the next capability.",
+      "Verify or reopen a protected capability."
+    ]
+  }
+}

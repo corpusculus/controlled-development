@@ -1,0 +1,30 @@
+{
+  "name": "controlled-development-marketplace",
+  "owner": {
+    "name": "Vedran Vukosav"
+  },
+  "metadata": {
+    "description": "Capability-scoped system design and AI development workflows.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "controlled-development",
+      "source": "./plugins/controlled-development",
+      "description": "Design and deliver software one verified, protected capability at a time.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Vedran Vukosav"
+      },
+      "homepage": "https://github.com/corpusculus/controlled-development",
+      "repository": "https://github.com/corpusculus/controlled-development",
+      "license": "MIT",
+      "category": "development",
+      "tags": [
+        "architecture",
+        "verification",
+        "workflow"
+      ]
+    }
+  ]
+}

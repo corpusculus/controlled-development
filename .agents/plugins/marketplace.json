@@ -1,0 +1,20 @@
+{
+  "name": "controlled-development",
+  "interface": {
+    "displayName": "Controlled Development"
+  },
+  "plugins": [
+    {
+      "name": "controlled-development",
+      "source": {
+        "source": "local",
+        "path": "./plugins/controlled-development"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Developer Tools"
+    }
+  ]
+}

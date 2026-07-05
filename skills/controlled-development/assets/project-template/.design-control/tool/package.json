@@ -1,0 +1,20 @@
+{
+  "name": "controlled-development-tool",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "designctl": "./dist/src/cli/index.js"
+  },
+  "scripts": {
+    "designctl": "node ./dist/src/cli/index.js"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "^3.0.1",
+    "typescript": "^6.0.3"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

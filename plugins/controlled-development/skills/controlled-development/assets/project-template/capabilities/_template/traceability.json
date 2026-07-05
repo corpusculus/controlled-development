@@ -1,0 +1,12 @@
+{
+  "schemaVersion": 1,
+  "capabilityId": "capability-id",
+  "mappings": [
+    {
+      "requirementId": "R1",
+      "checks": [
+        "capability-tests"
+      ]
+    }
+  ]
+}
