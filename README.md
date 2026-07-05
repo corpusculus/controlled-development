@@ -41,7 +41,7 @@ Start a new thread and invoke `$controlled-development`.
 /plugin install controlled-development@controlled-development-marketplace
 ```
 
-Invoke `/controlled-development-marketplace:controlled-development`.
+Invoke `/controlled-development:controlled-development`.
 
 ## Use locally
 
