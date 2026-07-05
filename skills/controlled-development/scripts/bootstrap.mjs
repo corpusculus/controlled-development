@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import { cp, mkdir, readdir, stat } from "node:fs/promises";
+import { copyFile, mkdir, readdir, stat } from "node:fs/promises";
 import { dirname, join, relative, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -51,7 +51,12 @@ if (conflicts.length > 0) {
   process.exitCode = 2;
 } else {
   await mkdir(targetRoot, { recursive: true });
-  await cp(templateRoot, targetRoot, { recursive: true, force: false, errorOnExist: true });
+  for (const file of files) {
+    const source = join(templateRoot, file);
+    const destination = join(targetRoot, file);
+    await mkdir(dirname(destination), { recursive: true });
+    await copyFile(source, destination);
+  }
   process.stdout.write(
     `Controlled Development initialized in ${targetRoot}.\n` +
       "Install the isolated tool dependencies in .design-control/tool before running designctl.\n"
